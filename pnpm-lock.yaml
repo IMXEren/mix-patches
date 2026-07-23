@@ -21,19 +21,19 @@ importers:
         specifier: ^10.0.1
         version: 10.0.1(semantic-release@25.0.8)
       conventional-changelog-conventionalcommits:
-        specifier: ^10.2.1
-        version: 10.2.1
+        specifier: ^9.3.1
+        version: 9.3.1
       gradle-semantic-release-plugin:
         specifier: ^1.10.3
         version: 1.10.3(semantic-release@25.0.8)
       semantic-release:
-        specifier: ^25.0.8
+        specifier: ^25.0.7
         version: 25.0.8
 
 packages:
 
   '@MorpheApp/changelog@https://codeload.github.com/MorpheApp/changelog/tar.gz/caa1e931730f097bb6c4dee636b01c2c24ccd72d':
-    resolution: {tarball: https://codeload.github.com/MorpheApp/changelog/tar.gz/caa1e931730f097bb6c4dee636b01c2c24ccd72d}
+    resolution: {gitHosted: true, integrity: sha512-6NSPnspL1nq1//wBKUPe6zAf2lOWgXtURPNaMTwzHCXhLemVDmZKqexgZTR8g+mgH00ZqhKjGPzeF67kea0RMA==, tarball: https://codeload.github.com/MorpheApp/changelog/tar.gz/caa1e931730f097bb6c4dee636b01c2c24ccd72d}
     version: 0.0.1
     engines: {node: '>=14.17'}
     peerDependencies:
@@ -76,10 +76,6 @@ packages:
   '@colors/colors@1.5.0':
     resolution: {integrity: sha512-ooWCrlZP11i8GImSjTHYHLkvFDP48nS4+204nGb1RiX/WXYHmJA2III9/e2DWVabCESdW7hBAEzHRqUn9OUVvQ==}
     engines: {node: '>=0.1.90'}
-
-  '@conventional-changelog/template@1.2.1':
-    resolution: {integrity: sha512-TzlTVpKPjaqW6qOYjQcYUDuGsLCNsvFHVBXkYGTAnf5V37jCWrE5haKNXzz0WZUtVHjrpV76L1buANjwXMfT8w==}
-    engines: {node: '>=22'}
 
   '@octokit/auth-token@6.0.0':
     resolution: {integrity: sha512-P4YJBPdPSpWTQ1NU4XYdvHvXJJDxM6YwpS0FZHRgP7YFkdVxsWcpWGy/NVqlAA7PcPCnMacXlRm1y2PFZRWL/w==}
@@ -332,9 +328,9 @@ packages:
     resolution: {integrity: sha512-6gfI3otXK5Ph5DfCOI1dblr+kN3FAm5a97hYoQkqNZxOaYa5WKfXH+AnpsmS+iUH2mgVC2Cg2Qw9m5OKcmNrIg==}
     engines: {node: '>=18'}
 
-  conventional-changelog-conventionalcommits@10.2.1:
-    resolution: {integrity: sha512-n4Kr1HFMTf3iMbES0TMxKIcYtUUv4rKqyQQp2JwfOEfFCOfGT3Tq4mCyJ8S9/YPyWhydjfKrrvnyl+gCjA+mJQ==}
-    engines: {node: '>=22'}
+  conventional-changelog-conventionalcommits@9.3.1:
+    resolution: {integrity: sha512-dTYtpIacRpcZgrvBYvBfArMmK2xvIpv2TaxM0/ZI5CBtNUzvF2x0t15HsbRABWprS6UPmvj+PzHVjSx4qAVKyw==}
+    engines: {node: '>=18'}
 
   conventional-changelog-writer@8.4.0:
     resolution: {integrity: sha512-HHBFkk1EECxxmCi4CTu091iuDpQv5/OavuCUAuZmrkWpmYfyD816nom1CvtfXJ/uYfAAjavgHvXHX291tSLK8g==}
@@ -1385,8 +1381,6 @@ snapshots:
   '@colors/colors@1.5.0':
     optional: true
 
-  '@conventional-changelog/template@1.2.1': {}
-
   '@octokit/auth-token@6.0.0': {}
 
   '@octokit/core@7.0.6':
@@ -1694,9 +1688,9 @@ snapshots:
     dependencies:
       compare-func: 2.0.0
 
-  conventional-changelog-conventionalcommits@10.2.1:
+  conventional-changelog-conventionalcommits@9.3.1:
     dependencies:
-      '@conventional-changelog/template': 1.2.1
+      compare-func: 2.0.0
 
   conventional-changelog-writer@8.4.0:
     dependencies:
