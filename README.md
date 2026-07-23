@@ -48,8 +48,7 @@ Or manually add this repository url as a patch source in Morphe: https://github.
 
 ### 📙 Contributing
 
-Thank you for considering contributing to Mix Patches.  
-You can find the contribution guidelines [here](CONTRIBUTING.md).
+Thank you for considering contributing to Mix Patches.
 
 ### 🛠️ Building
 
