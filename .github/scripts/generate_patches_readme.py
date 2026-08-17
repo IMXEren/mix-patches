@@ -30,7 +30,8 @@ readme_path = Path(sys.argv[4]) if len(sys.argv) > 4 else Path("README.md")
 if "/" not in repo_full:
     raise ValueError(f"Invalid repo format: {repo_full} (expected owner/repo)")
 
-owner, repo = repo_full.split("/", 1)
+project_url = os.environ["PROJECT_URL"].rstrip("/")
+release_url_template = os.environ["PROJECT_RELEASE_URL_TEMPLATE"]
 
 
 with open(json_path, encoding="utf-8") as f:
@@ -144,8 +145,9 @@ def spoiler(label, count, targets, tbl, expanded=False):
 
 def build_content(expanded=False):
     """Build the full generated patches section."""
+    release_url = release_url_template.format(version=ver)
     lines = [
-        f"> **[v{ver}](https://github.com/{owner}/{repo}/releases/tag/v{ver})**"
+        f"> **[v{ver}]({release_url})**"
         f"&nbsp;&nbsp;•&nbsp;&nbsp;`{branch}`&nbsp;&nbsp;•&nbsp;&nbsp;"
         f"{total} patches total"
     ]
@@ -215,7 +217,7 @@ generated  = build_content(expanded=expanded)
 
 # Replace template links if present
 readme = readme.replace("https://morphe.software/add-source?github=xyz-user/xyz-patches", f"https://morphe.software/add-source?github={repo_full}")
-readme = readme.replace("https://github.com/xyz-user/xyz-patches", f"https://github.com/{repo_full}")
+readme = readme.replace("https://github.com/xyz-user/xyz-patches", project_url)
 
 new_readme = re.sub(
     rf"{START_PATTERN}.*?{re.escape(END_MARKER)}",

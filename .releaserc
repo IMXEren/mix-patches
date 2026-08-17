@@ -33,11 +33,9 @@
         }
     ],
     [
-      "@MorpheApp/changelog", {
+      "./scripts/semantic-release/changelog.mjs", {
         "releaseJson": {
-          "path": "patches-bundle.json",
-          "downloadUrlTemplate": "https://github.com/${owner}/${repo}/releases/download/v${version}/patches-${version}.mpp",
-          "signatureUrlTemplate": ""
+          "path": "patches-bundle.json"
         }
       }
     ],
@@ -47,7 +45,7 @@
       {
         "prepareCmd": "./gradlew generatePatchesList \
           && jq '.version=\"${nextRelease.version}\"' patches-list.json > patches-list.json.tmp && mv patches-list.json.tmp patches-list.json \
-          && python3 .github/scripts/generate_patches_readme.py $GITHUB_REPOSITORY $GITHUB_REF_NAME patches-list.json README.md"
+          && python3 .github/scripts/generate_patches_readme.py \"$PROJECT_PATH\" \"$PROJECT_REF_NAME\" patches-list.json README.md"
       }
     ],
     [
@@ -64,7 +62,27 @@
       }
     ],
     [
-      "@semantic-release/github",
+      "@semantic-release/gitlab",
+      {
+        "assets": [
+          {
+            "path": "patches/build/libs/patches-!(*sources*|*javadoc*).mpp",
+            "label": "patches-${nextRelease.version}.mpp",
+            "filepath": "/patches-${nextRelease.version}.mpp",
+            "target": "generic_package",
+            "packageName": "mix-patches"
+          },
+          {
+            "path": "patches/build/libs/patches-!(*sources*|*javadoc*).mpp.asc",
+            "target": "generic_package",
+            "packageName": "mix-patches"
+          }
+        ],
+        "successComment": false
+      }
+    ],
+    [
+      "./scripts/semantic-release/github.mjs",
       {
         "assets": [
           {

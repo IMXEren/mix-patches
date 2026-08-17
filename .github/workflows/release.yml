@@ -3,10 +3,20 @@ name: Release
 on:
   workflow_dispatch:
   push:
+    branches:
+      - main
+      - dev
 
 jobs:
   release:
     name: Release
+    env:
+      PROJECT_PATH: ${{ github.repository }}
+      PROJECT_REF_NAME: ${{ github.ref_name }}
+      PROJECT_URL: ${{ github.server_url }}/${{ github.repository }}
+      GITHUB_RELEASE_REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}.git
+      PROJECT_RELEASE_URL_TEMPLATE: ${{ github.server_url }}/${{ github.repository }}/releases/tag/v{version}
+      PROJECT_RELEASE_DOWNLOAD_URL_TEMPLATE: ${{ github.server_url }}/${{ github.repository }}/releases/download/v{version}/patches-{version}.mpp
     permissions:
       contents: write
       packages: write

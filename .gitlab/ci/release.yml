@@ -1,0 +1,51 @@
+release:
+  stage: automate
+  image: ubuntu:24.04
+  resource_group: semantic-release
+  interruptible: false
+  variables:
+    GIT_DEPTH: "0"
+    MISE_VERSION: "v2026.8.6"
+    MISE_DATA_DIR: "$CI_PROJECT_DIR/.mise"
+    npm_config_cache: "$CI_PROJECT_DIR/.npm"
+    PROJECT_PATH: "$CI_PROJECT_PATH"
+    PROJECT_REF_NAME: "$CI_COMMIT_REF_NAME"
+    PROJECT_URL: "$CI_PROJECT_URL"
+    RUNNER_GENERATE_ARTIFACTS_METADATA: "true"
+  cache:
+    key:
+      files:
+        - mise.toml
+        - package-lock.json
+    paths:
+      - .mise/
+      - .npm/
+  before_script:
+    - apt-get update -qq
+    - apt-get install -y --no-install-recommends ca-certificates curl git
+    - curl https://mise.run | MISE_VERSION="$MISE_VERSION" sh
+    - export PATH="$HOME/.local/bin:$PATH"
+    - mise install
+    - eval "$(mise activate bash)"
+    - mise current
+    - export GITHUB_RELEASE_REPOSITORY_URL="https://github.com/$CI_PROJECT_PATH.git"
+    - export PROJECT_RELEASE_URL_TEMPLATE="https://github.com/$CI_PROJECT_PATH/releases/tag/v{version}"
+    - export PROJECT_RELEASE_DOWNLOAD_URL_TEMPLATE="https://github.com/$CI_PROJECT_PATH/releases/download/v{version}/patches-{version}.mpp"
+    - npm ci
+    - ': "${GL_TOKEN:?Set GL_TOKEN to a GitLab project access token with api and write_repository scopes}"'
+    - ': "${GITHUB_ACTOR:?Set GITHUB_ACTOR to the GitHub account used for packages and releases}"'
+    - ': "${GITHUB_TOKEN:?Set GITHUB_TOKEN to a GitHub token with contents write and packages read access}"'
+  script:
+    - npx semantic-release
+    - |
+      if ! find patches/build/libs -maxdepth 1 -type f \
+        -name 'patches-*.mpp' ! -name '*-sources.mpp' ! -name '*-javadoc.mpp' \
+        -print -quit 2>/dev/null | grep -q .; then
+        ./gradlew :patches:buildAndroid clean --no-daemon
+      fi
+  artifacts:
+    name: "mix-patches-$CI_COMMIT_REF_SLUG-$CI_COMMIT_SHORT_SHA"
+    paths:
+      - patches/build/libs/*.mpp
+      - patches/build/libs/*.mpp.asc
+    expire_in: 30 days
