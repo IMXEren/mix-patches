@@ -1,5 +1,6 @@
 include:
   - .gitlab/ci/release.yml
+  - .gitlab/ci/open-merge-request.yml
 
 workflow:
   rules:
